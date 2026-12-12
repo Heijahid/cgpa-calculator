@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CGPA Calculator – SGPA, CGPA &amp; Target Planner</title>
+<meta name="description" content="Free CGPA and SGPA calculator with editable grade scale and a target planner. Works offline, saves in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CGPA Calculator</h1>
+  <p>SGPA, CGPA ও target planner · grade scale নিজে edit করা যায় · data শুধু তোমার browser-এ থাকে</p>
+</header>
+<main>
+  <div class="card" style="text-align:center">
+    <div style="color:#5b6678;font-size:.85rem">Overall CGPA</div>
+    <div id="cgpa" style="font-size:2.6rem;font-weight:700;color:var(--pri)">–</div>
+    <div style="color:#5b6678;font-size:.85rem"><span id="credits">0</span> credits counted</div>
+  </div>
+
+  <div id="sems"></div>
+  <div class="row" style="margin-bottom:14px">
+    <button id="addSem">+ Add semester</button>
+    <button id="reset" class="danger">Reset all</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Target planner: পরের term-এ কত SGPA লাগবে?</h3>
+    <div class="row">
+      <div class="grow"><label>Current CGPA</label><input id="pCur" type="number" step="0.01"></div>
+      <div class="grow"><label>Credits done</label><input id="pDone" type="number" step="0.25"></div>
+      <div class="grow"><label>Next term credits</label><input id="pNext" type="number" step="0.25"></div>
+      <div class="grow"><label>Target CGPA</label><input id="pTarget" type="number" step="0.01"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="useMine" class="ghost small">Use my numbers from above</button></div>
+    <div class="out" id="pOut" style="min-height:1.2em"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Grade scale</h3>
+    <label>Preset</label><select id="preset"></select>
+    <label>Edit (প্রতি line-এ <code>Grade=Point</code>)</label>
+    <textarea id="scaleText" rows="8"></textarea>
+    <div class="err" id="scaleErr"></div>
+    <p style="color:#5b6678;font-size:.85rem">তোমার university-র official grading policy-র সাথে মিলিয়ে নাও।</p>
+  </div>
+</main>
+<footer>Open source · MIT License</footer>
+<script src="script.js"></script>
+</body>
+</html>
